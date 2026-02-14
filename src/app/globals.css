@@ -22,5 +22,53 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  /* Prevent body scroll, we'll scroll panels */
+}
+
+@media print {
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    overflow: visible !important;
+    background: white;
+  }
+
+  /* Robustly hide all default content */
+  body>* {
+    display: none !important;
+  }
+
+  /* Show only our dedicated print container */
+  /* We will append this container as a direct child of body via Portal or just at the end of root if possible. 
+     If it's inside #root or similar, we must hide body > #root and show body > #print-only-portal */
+
+  body>#print-only-portal {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 0;
+    visibility: visible !important;
+    background: white;
+    z-index: 9999;
+  }
+
+  #print-only-portal * {
+    visibility: visible !important;
+    /* Do not reset display here, let flex/grid work */
+  }
 }
